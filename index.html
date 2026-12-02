@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenkompetenz im Unternehmen – Präsentation & Untersuchung</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --border-dark: #334155;
+            --text-dark: #f8fafc;
+            --muted-dark: #94a3b8;
+
+            --bg-light: #f8fafc;
+            --card-light: #ffffff;
+            --border-light: #e2e8f0;
+            --text-light: #0f172a;
+            --muted-light: #475569;
+
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.14);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+
+            --sidebar-width: 280px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        body.theme-dark {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        body.theme-light {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        /* Sidebar Navigation */
+        aside.sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            padding: 1.5rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid;
+            transition: border-color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        body.theme-dark aside.sidebar {
+            background-color: #0b1120;
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light aside.sidebar {
+            background-color: #f1f5f9;
+            border-color: var(--border-light);
+        }
+
+        .brand {
+            margin-bottom: 1.25rem;
+        }
+
+        .brand-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .brand h1 {
+            font-size: 1.1rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        nav.nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        body.theme-dark .nav-btn {
+            color: var(--muted-dark);
+        }
+
+        body.theme-light .nav-btn {
+            color: var(--muted-light);
+        }
+
+        body.theme-dark .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-dark);
+        }
+
+        body.theme-light .nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: var(--text-light);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent) !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 23px;
+            height: 23px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.2);
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active .nav-num {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .sidebar-footer {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            padding-top: 0.85rem;
+            border-top: 1px solid;
+        }
+
+        body.theme-dark .sidebar-footer {
+            color: var(--muted-dark);
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light .sidebar-footer {
+            color: var(--muted-light);
+            border-color: var(--border-light);
+        }
+
+        .kbd-hint {
+            display: inline-block;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-family: monospace;
+            border: 1px solid currentColor;
+            opacity: 0.8;
+        }
+
+        /* Main Viewport */
+        main.viewport {
+            flex: 1;
+            height: 100vh;
+            padding: 1.75rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section.slide {
+            display: none;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.35s ease forwards;
+        }
+
+        section.slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Header */
+        .section-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.98rem;
+            line-height: 1.45;
+            max-width: 820px;
+            margin-bottom: 1.35rem;
+        }
+
+        body.theme-dark .section-subtitle { color: var(--muted-dark); }
+        body.theme-light .section-subtitle { color: var(--muted-light); }
+
+        /* Grids & Cards */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95rem; }
+
+        .card {
+            border-radius: 14px;
+            padding: 1.25rem;
+            border: 1px solid;
+        }
+
+        body.theme-dark .card {
+            background-color: var(--card-dark);
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light .card {
+            background-color: var(--card-light);
+            border-color: var(--border-light);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .card h3 {
+            font-size: 1.02rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        body.theme-dark .card p, body.theme-dark .card li { color: var(--muted-dark); }
+        body.theme-light .card p, body.theme-light .card li { color: var(--muted-light); }
+
+        .card ul {
+            padding-left: 1.1rem;
+            margin-top: 0.35rem;
+        }
+
+        .card li { margin-bottom: 0.3rem; }
+
+        /* Section 1 Specifics */
+        .stat-box {
+            padding: 1.2rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(30, 41, 59, 0.92));
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #60a5fa;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.15rem;
+        }
+
+        .research-box {
+            padding: 1rem 1.25rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(59, 130, 246, 0.09);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .research-box strong {
+            display: block;
+            color: #93c5fd;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .source-note {
+            margin-top: 0.85rem;
+            font-size: 0.78rem;
+            color: var(--muted-dark);
+        }
+
+        /* Section 2 Specifics */
+        .pillar-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            margin-bottom: 0.45rem;
+        }
+
+        /* Section 4: Interactive Investigation Pipeline */
+        .pipeline-wrapper {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.35rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .pipeline-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+            padding-top: 0.4rem;
+        }
+
+        .pipeline-line {
+            position: absolute;
+            top: 32px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .pipeline-packet {
+            position: absolute;
+            top: 26px;
+            left: 12.5%;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25);
+            z-index: 3;
+            transform: translateX(-50%);
+            opacity: 0;
+        }
+
+        .pipe-node {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .pipe-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.5rem;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+
+        .pipe-node.active .pipe-icon {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #ffffff;
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+        }
+
+        .pipe-node.done .pipe-icon {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: var(--success);
+        }
+
+        .pipe-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.15rem;
+        }
+
+        .pipe-sub {
+            font-size: 0.76rem;
+            color: var(--muted-light);
+        }
+
+        .pipeline-monitor {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .monitor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted-light);
+            background: #ffffff;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .speed-control input[type="range"] {
+            width: 95px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .monitor-step-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .monitor-step-desc {
+            font-size: 0.89rem;
+            color: var(--text-light);
+            line-height: 1.45;
+        }
+
+        /* Section 5: Results */
+        .result-bar-group {
+            margin-top: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .result-row-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 10px;
+            background: #0f172a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        /* Section 6: Praxis-Demos */
+        .demo-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .demo-header h3 {
+            font-size: 1rem;
+            color: #f8fafc;
+            margin-bottom: 0.25rem;
+        }
+
+        .demo-header p {
+            font-size: 0.83rem;
+            color: var(--muted-dark);
+            line-height: 1.35;
+            margin-bottom: 0.75rem;
+        }
+
+        .demo-canvas-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .toggle-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .demo-insight {
+            font-size: 0.82rem;
+            line-height: 1.38;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #e2e8f0;
+            margin-top: 0.65rem;
+        }
+
+        .metric-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            text-align: center;
+        }
+
+        .metric-mini {
+            background: #1e293b;
+            padding: 0.45rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .metric-mini strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #60a5fa;
+        }
+
+        .metric-mini span {
+            font-size: 0.7rem;
+            color: var(--muted-dark);
+        }
+
+        /* Section 7: Recommendations & Quiz */
+        .compact-recs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .rec-mini {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+
+        .rec-mini h4 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .rec-mini p {
+            font-size: 0.8rem;
+            color: var(--muted-light);
+            line-height: 1.35;
+        }
+
+        .quiz-container {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1.05rem 1.25rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-header h3 {
+            font-size: 0.98rem;
+            color: var(--text-light);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .quiz-q-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .quiz-q-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.55rem;
+            line-height: 1.35;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .quiz-opt {
+            text-align: left;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.8rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: #eff6ff;
+        }
+
+        .quiz-opt.correct {
+            background: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .quiz-opt.wrong {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+
+        .quiz-feedback {
+            margin-top: 0.45rem;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            min-height: 2em;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            body { flex-direction: column; overflow-y: auto; height: auto; }
+            aside.sidebar { width: 100%; height: auto; flex-direction: row; padding: 0.75rem 1rem; overflow-x: auto; }
+            .brand, .sidebar-footer { display: none; }
+            nav.nav-menu { flex-direction: row; }
+            main.viewport { height: auto; min-height: calc(100vh - 60px); padding: 1.25rem; }
+            .grid-2, .grid-3, .grid-4, .research-grid, .quiz-grid, .compact-recs { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <span class="brand-tag">Datenkompetenz im Unternehmen</span>
+                <h1>UWeb-Pflichtschulungen & Praxis</h1>
+            </div>
+            <nav class="nav-menu" aria-label="Kapitelnavigation">
+                <button class="nav-btn active" data-target="sec-1" data-theme="dark">
+                    <span class="nav-num">1</span>
+                    <span>Problem & Forschungsfrage</span>
+                </button>
+                <button class="nav-btn" data-target="sec-2" data-theme="light">
+                    <span class="nav-num">2</span>
+                    <span>Vier Dimensionen</span>
+                </button>
+                <button class="nav-btn" data-target="sec-3" data-theme="dark">
+                    <span class="nav-num">3</span>
+                    <span>KI, Schulungen & Datenschutz</span>
+                </button>
+                <button class="nav-btn" data-target="sec-4" data-theme="light">
+                    <span class="nav-num">4</span>
+                    <span>Vorgehen der Untersuchung</span>
+                </button>
+                <button class="nav-btn" data-target="sec-5" data-theme="dark">
+                    <span class="nav-num">5</span>
+                    <span>Ergebnisse</span>
+                </button>
+                <button class="nav-btn" data-target="sec-6" data-theme="dark">
+                    <span class="nav-num">6</span>
+                    <span>Praxis-Demos</span>
+                </button>
+                <button class="nav-btn" data-target="sec-7" data-theme="light">
+                    <span class="nav-num">7</span>
+                    <span>Empfehlungen & Quiz</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            Navigation per Klick oder <span class="kbd-hint">↑</span> <span class="kbd-hint">↓</span>
+        </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="viewport">
+
+        <!-- 1. PROBLEM & FORSCHUNGSFRAGE (Dark) -->
+        <section id="sec-1" class="slide active">
+            <div class="section-eyebrow">01 / EINLEITUNG</div>
+            <h2 class="section-title">Alle arbeiten mit Daten – aber wie viele können es wirklich?</h2>
+            <p class="section-subtitle">
+                Mitarbeitende werten Kennzahlen aus, pflegen Kundendaten und nutzen zunehmend KI-Werkzeuge. Viele fühlen sich darauf jedoch nicht vorbereitet – besonders beim Umgang mit KI.
+            </p>
+
+            <div class="grid-3">
+                <div class="stat-box">
+                    <div class="stat-num">1 von 5</div>
+                    <div class="stat-label">Beschäftigten fühlt sich für die zunehmend datenorientierte Arbeit gewappnet.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">27 %</div>
+                    <div class="stat-label">haben bislang eine Schulung mit praktischen Übungen erhalten.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">21 %</div>
+                    <div class="stat-label">sehen sich von ihrem Arbeitgeber angemessen auf die Datenorientierung vorbereitet.</div>
+                </div>
+            </div>
+
+            <div class="research-grid">
+                <div class="research-box">
+                    <strong>Forschungsfrage</strong>
+                    Inwieweit verfügen Mitarbeitende über die Datenkompetenz, die ihr Arbeitsalltag verlangt, und was zeigen die Ergebnisse betrieblicher Pflichtschulungen darüber?
+                </div>
+                <div class="research-box">
+                    <strong>Untersuchungsgegenstand</strong>
+                    Die verpflichtenden UWeb-Schulungen im eigenen Unternehmen – bisher nur ein Nachweis, aber auch eine Quelle für Wissenslücken.
+                </div>
+            </div>
+
+            <div class="source-note">
+                Quelle der Zahlen: o. V. (2022), S. 7 – internationale Befragung im Auftrag des Softwareanbieters Qlik.
+            </div>
+        </section>
+
+        <!-- 2. VIER DIMENSIONEN (Light) -->
+        <section id="sec-2" class="slide">
+            <div class="section-eyebrow">02 / THEORETISCHE GRUNDLAGE</div>
+            <h2 class="section-title">Vier Dimensionen der Datenkompetenz</h2>
+            <p class="section-subtitle">
+                Datenkompetenz umfasst mehr als reine Technik oder Statistik – sie beschreibt das Zusammenspiel aus Verstehen, Anwenden, kritischem Prüfen und Kommunizieren.
+            </p>
+
+            <div class="grid-4">
+                <div class="card">
+                    <span class="pillar-badge">Dimension 1</span>
+                    <h3>Daten lesen & verstehen</h3>
+                    <p>Kennzahlen, Tabellen und Diagramme im fachlichen Kontext erfassen und richtig einordnen.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 2</span>
+                    <h3>Daten pflegen & nutzen</h3>
+                    <p>Kundendaten sauber erfassen, strukturieren und für operative Aufgaben zuverlässig anwenden.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 3</span>
+                    <h3>Kritisch hinterfragen</h3>
+                    <p>Fehlerquellen, Verzerrungen und Grenzen von Daten sowie KI-Ausgaben erkennen, statt blind zu vertrauen.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 4</span>
+                    <h3>Ergebnisse kommunizieren</h3>
+                    <p>Erkenntnisse verständlich begründen und in nachvollziehbare Entscheidungen im Arbeitsalltag übersetzen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KI, SCHULUNGEN & DATENSCHUTZ (Dark) -->
+        <section id="sec-3" class="slide">
+            <div class="section-eyebrow">03 / RAHMENBEDINGUNGEN IM UNTERNEHMEN</div>
+            <h2 class="section-title">KI, Schulungen & Datenschutz</h2>
+            <p class="section-subtitle">
+                Mit dem Einsatz generativer KI und digitaler Systeme steigen die Anforderungen an den verantwortungsvollen Umgang mit Unternehmens- und Kundendaten.
+            </p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Umgang mit KI-Werkzeugen</h3>
+                    <ul>
+                        <li>KI-Ergebnisse wirken überzeugend, können aber fehlerhaft sein (Halluzinationen).</li>
+                        <li>Ohne Datenverständnis fehlt die Kontrolle über Eingaben und Resultate.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Rolle betrieblicher Schulungen</h3>
+                    <ul>
+                        <li>Pflichtschulungen (UWeb) sichern bislang primär formale Nachweise.</li>
+                        <li>Wenig Praxisbezug erschwert den Transfer in konkrete Arbeitssituationen.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Datenschutz & Datensicherheit</h3>
+                    <ul>
+                        <li>Sensible Kunden- und Betriebsdaten dürfen nicht unkontrolliert geteilt werden.</li>
+                        <li>Regelkenntnis allein reicht nicht – entscheidend ist das Verständnis im Alltag.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VORGEHEN DER UNTERSUCHUNG (Light) -->
+        <section id="sec-4" class="slide">
+            <div class="section-eyebrow">04 / METHODIK</div>
+            <h2 class="section-title">Vorgehen der Untersuchung</h2>
+            <p class="section-subtitle">
+                Wie aus den Pflichtschulungsdaten im Unternehmen Rückschlüsse auf bestehende Wissenslücken gewonnen werden:
+            </p>
+
+            <div class="pipeline-wrapper">
+                <div class="pipeline-track" id="pipelineTrack">
+                    <div class="pipeline-line"></div>
+                    <div class="pipeline-packet" id="pipelinePacket"></div>
+
+                    <div class="pipe-node active" data-step="0">
+                        <div class="pipe-icon">1</div>
+                        <div class="pipe-title">Datenbasis</div>
+                        <div class="pipe-sub">UWeb-Schulungen</div>
+                    </div>
+                    <div class="pipe-node" data-step="1">
+                        <div class="pipe-icon">2</div>
+                        <div class="pipe-title">Aufbereitung</div>
+                        <div class="pipe-sub">Anonymisierung</div>
+                    </div>
+                    <div class="pipe-node" data-step="2">
+                        <div class="pipe-icon">3</div>
+                        <div class="pipe-title">Auswertung</div>
+                        <div class="pipe-sub">Fehler & Themen</div>
+                    </div>
+                    <div class="pipe-node" data-step="3">
+                        <div class="pipe-icon">4</div>
+                        <div class="pipe-title">Ableitung</div>
+                        <div class="pipe-sub">Kompetenzlücken</div>
+                    </div>
+                </div>
+
+                <div class="pipeline-monitor">
+                    <div class="monitor-header">
+                        <div class="controls-group">
+                            <button class="btn-primary" id="pipeStartBtn">▶ Ablauf starten</button>
+                            <button class="btn-secondary" id="pipeNextBtn">Weiter →</button>
+                            <button class="btn-secondary" id="pipeResetBtn">↺ Reset</button>
+                        </div>
+
+                        <div class="speed-control">
+                            <label for="pipeSpeed">Tempo:</label>
+                            <input type="range" id="pipeSpeed" min="0.5" max="3" step="0.5" value="1">
+                            <span id="pipeSpeedLabel">1.0x</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="monitor-step-title" id="monTitle">Schritt 1: Erfassung der UWeb-Schulungsdaten</div>
+                        <div class="monitor-step-desc" id="monDesc">
+                            Ausgangspunkt sind die verpflichtenden UWeb-Schulungen im Unternehmen – inklusive Abschlussquoten, Testfragen und Themengebieten.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ERGEBNISSE (Dark) -->
+        <section id="sec-5" class="slide">
+            <div class="section-eyebrow">05 / AUSWERTUNG</div>
+            <h2 class="section-title">Ergebnisse der Untersuchung</h2>
+            <p class="section-subtitle">
+                Die Auswertung der UWeb-Pflichtschulungen zeigt deutliche Unterschiede zwischen formalem Abschluss und tatsächlicher Handlungssicherheit.
+            </p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Zentrale Beobachtungen</h3>
+                    <ul>
+                        <li><strong>Hohe Abschlussquote, aber Lücken im Detail:</strong> Pflichtmodule werden zwar bestanden, bestimmte Themenfelder weisen jedoch wiederholt Fehler auf.</li>
+                        <li><strong>Unsicherheit bei Transferfragen:</strong> Während reine Definitionsfragen oft gelingen, sinkt die Trefferquote bei praxisnahen Anwendungsszenarien.</li>
+                        <li><strong>Nachholbedarf bei KI & Datenqualität:</strong> Besonders beim kritischen Prüfen von Daten und KI-Ausgaben zeigen sich Wissenslücken.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Themenfelder im Überblick (Beispielhafte Struktur)</h3>
+                    <div class="result-bar-group">
+                        <div>
+                            <div class="result-row-label"><span>Grundlagen & Pflichtregeln</span><strong>Hohe Sicherheit</strong></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 85%; background: #10b981;"></div></div>
+                        </div>
+                        <div>
+                            <div class="result-row-label"><span>Datenpflege & Kennzahlenverständnis</span><strong>Mittlere Sicherheit</strong></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 62%; background: #3b82f6;"></div></div>
+                        </div>
+                        <div>
+                            <div class="result-row-label"><span>Praxistransfer & KI-Einsatz</span><strong>Deutliche Lücken</strong></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 38%; background: #f59e0b;"></div></div>
+                        </div>
+                    </div>
+                    <p style="margin-top:0.85rem; font-size:0.78rem;">
+                        <em>Hinweis: Die Balken lassen sich jederzeit mit deinen exakten Prozentwerten aus der UWeb-Auswertung aktualisieren.</em>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PRAXIS-DEMOS (Dark) -->
+        <section id="sec-6" class="slide">
+            <div class="section-eyebrow">06 / ANWENDUNG IM ALLTAG</div>
+            <h2 class="section-title">Praxis-Demos: Warum Datenkompetenz zählt</h2>
+            <p class="section-subtitle">
+                Zwei kompakte Beispiele aus dem Arbeitsalltag zeigen, warum reines Bauchgefühl oder unkritischer Tool-Einsatz schnell zu Fehlentscheidungen führt.
+            </p>
+
+            <div class="grid-2">
+                <!-- Demo 1 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo 1: Zusammenhang vs. echte Ursache</h3>
+                        <p>Zwei Kennzahlen steigen gleichzeitig an. Bedeutet das automatisch, dass die eine die andere verursacht?</p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <svg id="corrSvg" viewBox="0 0 360 140" width="100%" height="135">
+                            <line x1="35" y1="118" x2="340" y2="118" stroke="#334155" stroke-width="1.5"/>
+                            <line x1="35" y1="15" x2="35" y2="118" stroke="#334155" stroke-width="1.5"/>
+                            <text x="185" y="135" fill="#94a3b8" font-size="10" text-anchor="middle">Kennzahl A →</text>
+                            <text x="12" y="68" fill="#94a3b8" font-size="10" transform="rotate(-90 12 68)" text-anchor="middle">Kennzahl B →</text>
+                            <line x1="45" y1="110" x2="330" y2="22" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
+                            <g id="corrPoints"></g>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <button class="toggle-btn" id="toggleConfounderBtn">🔍 Hintergrundfaktor einblenden</button>
+                        <div class="demo-insight" id="corrInsight">
+                            <strong>Ohne Kontext:</strong> Ein sichtbarer Gleichlauf verleitet schnell zu voreiligen Schlüssen.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo 2 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo 2: KI- & Filter-Schwellenwert prüfen</h3>
+                        <p>Ab welcher Wahrscheinlichkeit greift ein Team ein? Verändere den Schwellenwert und beobachte die Folgen.</p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.4rem;">
+                            <span>Eingriffs-Schwelle: <strong id="threshVal" style="color:#60a5fa;">50 %</strong></span>
+                            <span style="color:#94a3b8;">100 Fälle im Alltag</span>
+                        </div>
+                        <input type="range" id="threshSlider" min="20" max="80" step="10" value="50" style="width:100%; accent-color:#3b82f6; cursor:pointer;">
+
+                        <div class="metric-mini-grid">
+                            <div class="metric-mini">
+                                <strong id="tpVal" style="color:#10b981;">19 / 25</strong>
+                                <span>Treffer</span>
+                            </div>
+                            <div class="metric-mini">
+                                <strong id="fpVal" style="color:#f59e0b;">22</strong>
+                                <span>Fehlalarme</span>
+                            </div>
+                            <div class="metric-mini">
+                                <strong id="fnVal" style="color:#ef4444;">6</strong>
+                                <span>Übersehen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-insight" id="threshInsight">
+                        <strong>Lerneffekt:</strong> Werkzeuge liefern Wahrscheinlichkeiten – die fachliche Bewertung bleibt beim Menschen.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EMPFEHLUNGEN & QUIZ (Light) -->
+        <section id="sec-7" class="slide">
+            <div class="section-eyebrow">07 / FAZIT & HANDLUNGSEMPFEHLUNGEN</div>
+            <h2 class="section-title">Empfehlungen & Wissenscheck</h2>
+            <p class="section-subtitle">
+                Wie aus UWeb-Pflichtschulungen nachhaltige Datenkompetenz im Unternehmensalltag entsteht:
+            </p>
+
+            <div class="compact-recs">
+                <div class="rec-mini">
+                    <h4>1. Praxisübungen integrieren</h4>
+                    <p>Weg vom reinen Abhaken – hin zu konkreten Fallbeispielen und Übungen aus dem eigenen Arbeitsbereich.</p>
+                </div>
+                <div class="rec-mini">
+                    <h4>2. Schulungsdaten gezielt nutzen</h4>
+                    <p>Fehlerhäufungen in UWeb auswerten, um Schulungsinhalte bedarfsgerecht nachzuschärfen.</p>
+                </div>
+                <div class="rec-mini">
+                    <h4>3. KI- & Datenschutz-Kompetenz stärken</h4>
+                    <p>Klare Leitlinien und regelmäßige Auffrischungen für den sicheren Umgang mit KI und Kundendaten.</p>
+                </div>
+            </div>
+
+            <!-- 2-Question Quiz -->
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Kurzer Wissenscheck (2 Fragen)</h3>
+                    <button class="btn-secondary" id="resetQuizBtn" style="padding:0.35rem 0.75rem; font-size:0.78rem;">Zurücksetzen</button>
+                </div>
+
+                <div class="quiz-grid">
+                    <div class="quiz-q-box" id="quizQ1">
+                        <div class="quiz-q-title">1. Wie viele Beschäftigte fühlen sich laut Befragung (Qlik, 2022) für datenorientierte Arbeit gewappnet?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="true">Nur 1 von 5 Beschäftigten (20 %).</button>
+                            <button class="quiz-opt" data-correct="false">Rund 3 von 4 Beschäftigten (75 %).</button>
+                            <button class="quiz-opt" data-correct="false">Alle Mitarbeitenden mit abgeschlossenem Pflichttraining.</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ1"></div>
+                    </div>
+
+                    <div class="quiz-q-box" id="quizQ2">
+                        <div class="quiz-q-title">2. Welches Potenzial bieten die UWeb-Pflichtschulungen über den reinen Nachweis hinaus?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="false">Sie ersetzen jede fachliche Prüfung von KI-Ergebnissen.</button>
+                            <button class="quiz-opt" data-correct="true">Sie machen konkrete Wissenslücken sichtbar und zeigen, wo gezielte Weiterbildung nötig ist.</button>
+                            <button class="quiz-opt" data-correct="false">Sie belegen, dass keine praktischen Übungen mehr nötig sind.</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* 1. Navigation & Theme Switching */
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+
+        function activateSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            currentIndex = index;
+
+            navButtons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+
+            const theme = navButtons[index].getAttribute('data-theme');
+            document.body.classList.remove('theme-dark', 'theme-light');
+            document.body.classList.add(`theme-${theme}`);
+        }
+
+        navButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateSlide(idx));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                activateSlide((currentIndex + 1) % slides.length);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                activateSlide((currentIndex - 1 + slides.length) % slides.length);
+            }
+        });
+
+        /* 2. Section 4: Investigation Pipeline */
+        const pipelineSteps = [
+            {
+                title: "Schritt 1: Erfassung der UWeb-Schulungsdaten",
+                desc: "Ausgangspunkt sind die verpflichtenden UWeb-Schulungen im Unternehmen – inklusive Abschlussquoten, Testfragen und Themengebieten."
+            },
+            {
+                title: "Schritt 2: Anonymisierung & Strukturierung",
+                desc: "Die Daten werden datenschutzkonform aufbereitet und nach Themenbereichen sowie Kompetenzdimensionen geordnet."
+            },
+            {
+                title: "Schritt 3: Auswertung von Fehler- und Themenmustern",
+                desc: "Analyse, welche Fragen besonders häufig falsch beantwortet werden und wo Theorie- und Praxisverständnis auseinanderfallen."
+            },
+            {
+                title: "Schritt 4: Ableitung konkreter Kompetenzlücken",
+                desc: "Die Ergebnisse dienen nicht nur als formaler Nachweis, sondern als Grundlage für gezielte Verbesserungen und Übungen."
+            }
+        ];
+
+        const pipeNodes = document.querySelectorAll('.pipe-node');
+        const pipePacket = document.getElementById('pipelinePacket');
+        const pipeStartBtn = document.getElementById('pipeStartBtn');
+        const pipeNextBtn = document.getElementById('pipeNextBtn');
+        const pipeResetBtn = document.getElementById('pipeResetBtn');
+        const pipeSpeedSlider = document.getElementById('pipeSpeed');
+        const pipeSpeedLabel = document.getElementById('pipeSpeedLabel');
+        const monTitle = document.getElementById('monTitle');
+        const monDesc = document.getElementById('monDesc');
+
+        let currentPipeStep = 0;
+        let pipeTimer = null;
+        let isPipeRunning = false;
+
+        function getSpeedMultiplier() {
+            return parseFloat(pipeSpeedSlider.value) || 1;
+        }
+
+        pipeSpeedSlider.addEventListener('input', () => {
+            pipeSpeedLabel.textContent = getSpeedMultiplier().toFixed(1) + 'x';
+        });
+
+        function renderPipeStep(stepIdx, animatePacket = true) {
+            currentPipeStep = stepIdx;
+
+            pipeNodes.forEach((node, idx) => {
+                node.classList.remove('active', 'done');
+                if (idx < stepIdx) node.classList.add('done');
+                if (idx === stepIdx) node.classList.add('active');
+            });
+
+            // 4 nodes positioned at 12.5%, 37.5%, 62.5%, 87.5%
+            const targetLeft = 12.5 + stepIdx * 25;
+            const durationSec = (0.5 / getSpeedMultiplier()).toFixed(2);
+            pipePacket.style.opacity = '1';
+            pipePacket.style.transition = animatePacket ? `left ${durationSec}s ease-in-out` : 'none';
+            pipePacket.style.left = `${targetLeft}%`;
+
+            monTitle.textContent = pipelineSteps[stepIdx].title;
+            monDesc.textContent = pipelineSteps[stepIdx].desc;
+        }
+
+        function stopPipeAuto() {
+            isPipeRunning = false;
+            clearTimeout(pipeTimer);
+            pipeStartBtn.textContent = '▶ Ablauf starten';
+        }
+
+        function runPipeLoop() {
+            if (!isPipeRunning) return;
+            const delayMs = 2000 / getSpeedMultiplier();
+
+            pipeTimer = setTimeout(() => {
+                if (!isPipeRunning) return;
+                if (currentPipeStep < pipelineSteps.length - 1) {
+                    renderPipeStep(currentPipeStep + 1, true);
+                    runPipeLoop();
+                } else {
+                    stopPipeAuto();
+                }
+            }, delayMs);
+        }
+
+        pipeStartBtn.addEventListener('click', () => {
+            if (isPipeRunning) {
+                stopPipeAuto();
+                return;
+            }
+            if (currentPipeStep >= pipelineSteps.length - 1) {
+                renderPipeStep(0, false);
+            }
+            isPipeRunning = true;
+            pipeStartBtn.textContent = '⏸ Pausieren';
+            runPipeLoop();
+        });
+
+        pipeNextBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            renderPipeStep((currentPipeStep + 1) % pipelineSteps.length, true);
+        });
+
+        pipeResetBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            renderPipeStep(0, false);
+        });
+
+        pipeNodes.forEach((node, idx) => {
+            node.addEventListener('click', () => {
+                stopPipeAuto();
+                renderPipeStep(idx, true);
+            });
+        });
+
+        renderPipeStep(0, false);
+
+        /* 3. Section 6: Demo 1 (Context / Confounder) */
+        const corrData = [
+            { x: 65,  y: 105, tag: 'Saison A', high: false },
+            { x: 95,  y: 96,  tag: 'Saison A', high: false },
+            { x: 130, y: 86,  tag: 'Saison A', high: false },
+            { x: 185, y: 68,  tag: 'Saison B', high: true },
+            { x: 230, y: 55,  tag: 'Saison B', high: true },
+            { x: 275, y: 40,  tag: 'Saison B', high: true },
+            { x: 315, y: 27,  tag: 'Saison B', high: true }
+        ];
+
+        const corrPointsGroup = document.getElementById('corrPoints');
+        const toggleConfounderBtn = document.getElementById('toggleConfounderBtn');
+        const corrInsight = document.getElementById('corrInsight');
+        let showContext = false;
+
+        function renderCorrChart() {
+            corrPointsGroup.innerHTML = '';
+            corrData.forEach(pt => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', pt.x);
+                circle.setAttribute('cy', pt.y);
+                circle.setAttribute('r', '6');
+                circle.setAttribute('fill', !showContext ? '#60a5fa' : (pt.high ? '#f97316' : '#38bdf8'));
+                corrPointsGroup.appendChild(circle);
+
+                if (showContext) {
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', pt.x);
+                    label.setAttribute('y', pt.y - 10);
+                    label.setAttribute('fill', pt.high ? '#fdba74' : '#bae6fd');
+                    label.setAttribute('font-size', '9');
+                    label.setAttribute('text-anchor', 'middle');
+                    label.textContent = pt.tag;
+                    corrPointsGroup.appendChild(label);
+                }
+            });
+        }
+
+        toggleConfounderBtn.addEventListener('click', () => {
+            showContext = !showContext;
+            toggleConfounderBtn.classList.toggle('active', showContext);
+            toggleConfounderBtn.textContent = showContext
+                ? '✓ Hintergrundfaktor aktiv'
+                : '🔍 Hintergrundfaktor einblenden';
+
+            corrInsight.innerHTML = showContext
+                ? '<strong>Mit Kontext:</strong> Ein gemeinsamer Einflussfaktor (z. B. Saison oder Aktion) erklärt beide Anstiege – nicht die eine Kennzahl die andere.'
+                : '<strong>Ohne Kontext:</strong> Ein sichtbarer Gleichlauf verleitet schnell zu voreiligen Schlüssen.';
+
+            renderCorrChart();
+        });
+
+        renderCorrChart();
+
+        /* 4. Section 6: Demo 2 (Threshold) */
+        const threshSlider = document.getElementById('threshSlider');
+        const threshVal = document.getElementById('threshVal');
+        const tpVal = document.getElementById('tpVal');
+        const fpVal = document.getElementById('fpVal');
+        const fnVal = document.getElementById('fnVal');
+        const threshInsight = document.getElementById('threshInsight');
+
+        function updateThresholdDemo() {
+            const t = parseInt(threshSlider.value, 10);
+            threshVal.textContent = `${t} %`;
+
+            const ratio = (80 - t) / 60;
+            const truePositives = Math.max(6, Math.min(24, Math.round(7 + ratio * 17)));
+            const falsePositives = Math.max(2, Math.min(48, Math.round(3 + Math.pow(ratio, 1.6) * 42)));
+            const falseNegatives = 25 - truePositives;
+
+            tpVal.textContent = `${truePositives} / 25`;
+            fpVal.textContent = `${falsePositives}`;
+            fnVal.textContent = `${falseNegatives}`;
+
+            if (t <= 30) {
+                threshInsight.innerHTML = '<strong>Niedrige Schwelle:</strong> Fast alle kritischen Fälle werden erkannt, aber es entstehen viele unnötige Fehlalarme.';
+            } else if (t >= 70) {
+                threshInsight.innerHTML = '<strong>Hohe Schwelle:</strong> Kaum Fehlalarme, dafür werden viele relevante Fälle im Alltag übersehen.';
+            } else {
+                threshInsight.innerHTML = '<strong>Lerneffekt:</strong> Werkzeuge liefern Wahrscheinlichkeiten – die fachliche Bewertung bleibt beim Menschen.';
+            }
+        }
+
+        threshSlider.addEventListener('input', updateThresholdDemo);
+        updateThresholdDemo();
+
+        /* 5. Section 7: Quiz */
+        function setupQuizQuestion(boxId, feedbackId, msgOk, msgErr) {
+            const box = document.getElementById(boxId);
+            const fb = document.getElementById(feedbackId);
+            const buttons = box.querySelectorAll('.quiz-opt');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isCorrect = btn.getAttribute('data-correct') === 'true';
+                    buttons.forEach(b => {
+                        b.disabled = true;
+                        if (b.getAttribute('data-correct') === 'true') b.classList.add('correct');
+                    });
+
+                    if (isCorrect) {
+                        fb.style.color = '#15803d';
+                        fb.textContent = '✓ Richtig! ' + msgOk;
+                    } else {
+                        btn.classList.add('wrong');
+                        fb.style.color = '#b91c1c';
+                        fb.textContent = '✕ Nicht ganz. ' + msgErr;
+                    }
+                });
+            });
+        }
+
+        setupQuizQuestion(
+            'quizQ1',
+            'fbQ1',
+            'Laut der Qlik-Befragung (2022) fühlt sich nur 1 von 5 Beschäftigten gewappnet.',
+            'Nur 1 von 5 Beschäftigten fühlt sich auf die datenorientierte Arbeit vorbereitet.'
+        );
+
+        setupQuizQuestion(
+            'quizQ2',
+            'fbQ2',
+            'Genau: Pflichtschulungen liefern wertvolle Hinweise auf bestehende Wissenslücken.',
+            'UWeb-Schulungen sind nicht nur ein Nachweis, sondern decken gezielt Wissenslücken auf.'
+        );
+
+        document.getElementById('resetQuizBtn').addEventListener('click', () => {
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('fbQ1').textContent = '';
+            document.getElementById('fbQ2').textContent = '';
+        });
+    </script>
+</body>
+</html>
